@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sentences Using ING</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f2f6ff;
+    margin:40px;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    max-width:950px;
+    margin:auto;
+    box-shadow:0 0 12px rgba(0,0,0,0.08);
+}
+
+h1{
+    text-align:center;
+}
+
+/* sentence box */
+.sentence{
+    padding:12px;
+    margin-top:10px;
+    background:#eef1ff;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+/* highlight */
+.sentence.active{
+    background:#5a67d8;
+    color:white;
+    font-weight:bold;
+}
+
+.sentence:hover{
+    background:#dfe5ff;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📗 Sentences Using ING</h1>
+
+<div id="sentenceContainer"></div>
+
+</div>
+
+
+<script>
+
+const sentences = [
+
+"I was afraid of hurting her feelings.",
+"I can't stand Tom's speaking German.",
+"Swimming is my favourite sport.",
+"Eating bread is bad for people's health.",
+"The old gardener has not finished cutting grass for 2 days.",
+"I should give up fast food and consuming sweets.",
+"George likes photographing nature.",
+"Mary was upset at having been passed over for the job.",
+"These are used for cracking walnuts.",
+"His big fear is driving on the main roads.",
+"We started working on this yesterday.",
+"She practices playing those drums all the time.",
+"Watching games does not burn calories.",
+"They love eating fish.",
+"Robert must not go climbing alone.",
+
+"Let's go snowboarding this holiday.",
+"You appreciate them keeping silent.",
+"Ella will quit smoking cigarettes in a week.",
+"I need to remember calling her coach three days ago.",
+"Do you recall reading this article with your family?",
+"You can easily recommend listening to that channel about horses.",
+"You reported cheating whenever you saw it.",
+"Your boyfriend resents being called like this.",
+"You still resist using that laptop even after two years.",
+"They risk losing their job.",
+"Eli suggests eating two plates of fish every week.",
+"My family cannot tolerate watching some films.",
+"Playing basketball has been your favorite sport since you were two.",
+"Eating too much fish is not good for her body.",
+"You understand her quitting.",
+"Arden isn't interested in looking for an old film.",
+"They are capable of doing hard work.",
+"You have no excuse for being early.",
+"They are accustomed to having a small dinner.",
+
+"The snow prevented you from completing the article.",
+"Tiguan is always complaining about having a toothache.",
+"Instead of studying, Tom went to London with friends.",
+"Thank you for listening to me.",
+"Jack insisted on being able to do everything.",
+"Your favorite activity is reading articles.",
+"I can't put off going to the doctor.",
+"Tim should call me before coming to the cafe.",
+"You believe in being hardworking all day.",
+"Drinking tea in the evening makes her bones strong.",
+"Did Bilica enjoy spending time with his brother?",
+"You cannot endure her complaining all day.",
+"The man denies committing the stolen money crime.",
+"Andreas does not fancy going to school parties."
+
+];
+
+const container = document.getElementById("sentenceContainer");
+
+sentences.forEach((sentence,index)=>{
+
+let div = document.createElement("div");
+
+div.className = "sentence";
+div.innerText = (index+1) + ". " + sentence;
+
+/* highlight on click */
+div.onclick = function(){
+div.classList.toggle("active");
+};
+
+container.appendChild(div);
+
+});
+
+</script>
+
+</body>
+</html>

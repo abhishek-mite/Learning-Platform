@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GK Quiz</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f2f6ff;
+    margin:40px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.08);
+}
+
+h1{
+    text-align:center;
+}
+
+.qbox{
+    background:#eef1ff;
+    padding:14px;
+    margin:10px 0;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.25s;
+    font-weight:bold;
+}
+
+.qbox:hover{
+    background:#dfe5ff;
+}
+
+.answer{
+    display:none;
+    margin-top:8px;
+    background:#5a67d8;
+    color:white;
+    padding:10px;
+    border-radius:6px;
+    font-weight:normal;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌍 General Knowledge Quiz</h1>
+
+<div id="quiz"></div>
+
+</div>
+
+
+<script>
+
+/*
+🔥 PASTE UNLIMITED QUESTIONS BELOW
+FORMAT:
+
+Question | Answer
+
+NO commas needed.
+*/
+
+const rawData = `
+
+Which animal is known as the ship of the desert? | Camel
+How many days are there in a week? | 7 days
+How many hours are there in a day? | 24 hours
+How many letters are there in the English alphabet? | 26 letters
+Rainbow consists of how many colours? | 7 colours
+Baby frog is known as? | Tadpole
+Which animal is known as the King of the Jungle? | Lion
+Name the national bird of India? | Peacock
+What is the capital of India? | New Delhi
+Name the biggest continent in the world? | Asia
+Which is the smallest month of the year? | February
+Name the house made of ice? | Igloo
+Which colour symbolises peace? | White
+Name the largest mammal? | Blue whale
+Sun rises in the ______? | East
+How many sides are there in a triangle? | Three
+Name the largest planet of our solar system? | Jupiter
+Name the place known as the Roof of the world? | Tibet
+Who was the first Prime Minister of India? | Pandit Jawaharlal Nehru
+Who is the first woman Prime Minister of India? | Indira Gandhi
+Who is the first citizen of India? | The President of India
+How many states are there in India? | 28 states
+How many union territories are there in India? | 8 union territories
+How many years are there in one millennium? | 1,000 years
+Name the first man to walk on the moon? | Neil Armstrong
+Name the oceans of the world? | Atlantic, Pacific, Indian, Arctic and Southern oceans
+Name the densest jungle in the world? | Amazon rainforest
+Which festival is called the festival of colours? | Holi
+What is an isosceles triangle? | A triangle with two equal sides
+What type of gas is absorbed by plants? | Carbon dioxide
+How many days does February have in a leap year? | 29 days
+Name the longest river on Earth? | Nile
+Name the smallest continent? | Australia
+Which is the principal source of energy for Earth? | Sun
+Anti-clockwise is it from left or right? | Left
+Name the planet nearest to Earth? | Mercury
+Which festival is known as the festival of light? | Diwali
+Name a bird that lays the largest eggs? | Ostrich
+Which is the National Aquatic Animal of India? | River Dolphin
+Name the National Heritage animal of India? | Elephant
+Which is the tallest mountain in the world? | Mount Everest
+Who invented Radio? | Guglielmo Marconi
+Who invented electricity? | Benjamin Franklin
+Which continent is known as the Dark Continent? | Africa
+Name the planet known as the Red Planet? | Mars
+Who wrote "Malgudi Days"? | R.K. Narayan
+Name the national game of the USA? | Baseball
+Who invented the watch? | Peter Henlein
+Name the largest democracy in the world? | India
+Which is the smallest bone in the human body? | Stapes
+Name the country known as the land of the Rising Sun? | Japan
+How many millimetres are there in a centimetre? | 10 mm
+Name the hardest substance on Earth? | Diamond
+Name a shape that has ten sides? | Decagon
+Name the largest ocean in the world? | Pacific Ocean
+Who is the real founder of Microsoft? | Bill Gates and Paul Allen
+Who gave the theory of Relativity? | Albert Einstein
+Who is the Father of our Nation? | Mahatma Gandhi
+Who discovered X-rays first? | Wilhelm Roentgen
+Who gave the universal law of gravitation? | Isaac Newton
+What is a telescope? | An instrument that makes distant objects appear closer
+Name a natural satellite of Earth? | Moon
+What are the Commonwealth Games? | An international multi-sport event held every four years
+How many years of independence did India celebrate on Aug 15, 2022? | 75 years
+How many medals did India win in the Commonwealth Games 2022? | 61 medals
+Do adults have 34 teeth? | False
+Is a barometer used to measure atmospheric pressure? | True
+Was Valentina Tereshkova the first woman in space? | True
+Is a sparrow known for high intelligence? | False
+Is Europe the second smallest continent? | True
+Is Sarajevo the capital of Bosnia and Herzegovina? | True
+Do plants absorb oxygen? | False
+Is Copenhagen the capital of Denmark? | True
+Is half of 250 equal to 125? | True
+Is meter per second a unit of speed? | True
+Was William Shakespeare a scientist? | False
+Are there 200 bones in the human body? | False
+Are electrons larger than molecules? | False
+Do plants make food through photosynthesis? | True
+Is the chemical formula of hydrochloric acid HCl? | True
+Are there 11 players in a cricket team? | True
+Were the 1916 Olympic Games cancelled due to World War I? | True
+Is the term hat-trick used in football? | False
+Are there nine players in a Kho Kho team? | True
+Are the Commonwealth Games held every four years? | True
+Does a rainbow have five colours? | False
+What is the main function of xylem? | Transport water from roots to leaves
+Is World Turtle Day observed on May 23? | True
+Is India a democratic country? | True
+Is the World Cup held every 3 years? | False
+Does a tiger belong to the cat family? | True
+What is the largest planet in our solar system? | Jupiter
+What is a shooting star? | A meteor entering Earth's atmosphere
+Which planet is known for its beautiful rings? | Saturn
+What causes the phases of the moon? | Reflection of the Sun's light
+What is the closest star to Earth? | Sun
+What is the launch date of Chandrayaan-3? | July 14, 2023
+What is the mission of Chandrayaan-3? | To demonstrate a safe and soft landing on the Moon
+Is Chandrayaan-3 a follow-up mission of Chandrayaan-2? | True
+How many minutes are there in an hour? | 60 minutes
+How many seconds are there in a minute? | 60 seconds
+How many seconds make one hour? | 3600 seconds
+How many vowels are there in the English alphabet? | 5
+Name them. | A, E, I, O, U
+Name the national animal of India? | Tiger
+What is the national anthem of India? | Jana Gana Mana
+Name the national flower of India? | Lotus
+Name the national fruit of India? | Mango
+What is the national song of India? | Vande Mataram
+Who designed the National Flag of India? | Pingali Venkayya
+Name the national game of India? | India has no official national game
+Name the national tree of India? | Banyan Tree
+Name the national river of India? | Ganga
+Name the national reptile of India? | King Cobra
+How many continents are there in the world? | 7
+Name the primary colours? | Red, Yellow, Blue
+Which animal is called the Ship of the Desert? | Camel
+Which direction does the sun rise? | East
+How many bones are there in the adult human body? | 206
+Which blood colour carries oxygen? | Red
+Which organ pumps blood in the human body? | Heart
+What do bees produce? | Honey
+Which is the fastest land animal? | Cheetah
+Which gas do humans need to breathe? | Oxygen
+Which planet is closest to the Sun? | Mercury
+Which is the largest desert in the world? | Sahara Desert
+Which is the national currency of India? | Rupee
+Which sense organ is used for hearing? | Ear
+Which part of the plant conducts photosynthesis? | Leaf
+Which metal is liquid at room temperature? | Mercury
+Which is the largest land animal? | Elephant
+Which shape has three sides? | Triangle
+
+
+
+`;
+
+///////////////////////////////////////////////////
+
+const quiz = document.getElementById("quiz");
+
+/* AUTO SPLIT */
+
+const lines = rawData.trim().split("\n");
+
+lines.forEach((line,index)=>{
+
+let parts = line.split("|");
+
+if(parts.length < 2) return;
+
+let question = parts[0].trim();
+let answer = parts[1].trim();
+
+let div = document.createElement("div");
+div.className="qbox";
+
+div.innerHTML = `
+${index+1}. ${question}
+<div class="answer">${answer}</div>
+`;
+
+div.onclick = function(){
+
+let ans = this.querySelector(".answer");
+
+ans.style.display =
+ans.style.display === "block" ? "none" : "block";
+
+};
+
+quiz.appendChild(div);
+
+});
+
+</script>
+
+</body>
+</html>

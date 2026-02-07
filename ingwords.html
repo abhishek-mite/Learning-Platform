@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Words Ending with ING</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f2f6ff;
+    margin:40px;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    max-width:950px;
+    margin:auto;
+    box-shadow:0 0 12px rgba(0,0,0,0.08);
+}
+
+h1{
+    text-align:center;
+}
+
+/* GRID layout */
+.wordGrid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px,1fr));
+    gap:12px;
+    margin-top:20px;
+}
+
+/* word box */
+.word{
+    padding:12px;
+    background:#eef1ff;
+    border-radius:6px;
+    text-align:left;
+    cursor:pointer;
+    transition:0.2s;
+    font-weight:500;
+}
+
+/* highlight */
+.word.active{
+    background:#5a67d8;
+    color:white;
+    font-weight:bold;
+}
+
+.word:hover{
+    background:#dfe5ff;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>✏️ Words Ending with "ING"</h1>
+
+<div class="wordGrid" id="wordContainer"></div>
+
+</div>
+
+
+<script>
+
+const words = [
+
+"Playing","Running","Dancing","Singing","Writing","Reading",
+"Swimming","Jumping","Thinking","Learning","Eating","Sleeping",
+"Working","Watching","Listening","Speaking","Walking","Driving",
+"Cycling","Painting","Drawing","Cooking","Baking","Shopping",
+"Traveling","Hiking","Climbing","Skiing","Surfing","Gaming",
+"Studying","Practicing","Exercising","Meditating","Relaxing",
+"Enjoying","Laughing","Crying","Smiling","Dreaming","Planning",
+"Creating","Building","Designing","Developing","Testing",
+"Analyzing","Reporting","Meeting","Discussing","Negotiating",
+"Selling","Buying","Marketing","Advertising","Promoting",
+"Organizing","Managing","Leading","Following","Helping",
+"Supporting","Caring","Sharing","Giving","Receiving",
+"Growing","Changing","Improving","Increasing","Decreasing",
+"Expanding","Reducing","Enhancing","Simplifying","Clarifying",
+"Explaining","Describing","Identifying","Recognizing",
+"Understanding","Knowing","Believing","Feeling","Sensing",
+"Perceiving","Observing","Noticing","Ignoring","Remembering",
+"Forgetting","Waiting","Hoping","Wishing","Wanting","Needing",
+"Loving","Hating","Living"
+
+];
+
+const container = document.getElementById("wordContainer");
+
+/* Remove duplicates automatically */
+const uniqueWords = [...new Set(words)];
+
+uniqueWords.forEach((word,index)=>{
+
+let div = document.createElement("div");
+
+div.className = "word";
+
+/* ⭐ NUMBERING */
+div.innerHTML = `<b>${index+1}.</b> ${word}`;
+
+/* highlight on click */
+div.onclick = function(){
+div.classList.toggle("active");
+};
+
+container.appendChild(div);
+
+});
+
+</script>
+
+</body>
+</html>

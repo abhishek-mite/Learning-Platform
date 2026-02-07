@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Abbreviations</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f2f6ff;
+    margin:40px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.08);
+}
+
+h1{
+    text-align:center;
+}
+
+/* abbreviation box */
+.abbr{
+    background:#eef1ff;
+    padding:14px;
+    margin:10px 0;
+    border-radius:8px;
+    transition:.25s;
+    font-size:18px;
+}
+
+/* hover */
+.abbr:hover{
+    background:#dfe5ff;
+    transform:translateX(6px);
+}
+
+.short{
+    font-weight:bold;
+    color:#5a67d8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔰 Abbreviations</h1>
+
+<div id="list"></div>
+
+</div>
+
+<script>
+
+const data = `
+
+AWOL - Absent without leave
+MLA - Modern Language Association
+IQ - Intelligence Quotient
+KISS - Keep It Simple Stupid
+LDR - Long Distance Relationship
+GIF - Graphics Interchange Format
+LMK - Let Me Know
+PST - Pacific Standard Time
+LOL - Laughing Out Loud
+BF - Boyfriend
+UFO - Unidentified Flying Object
+ASAP - As Soon As Possible
+DIY - Do It Yourself
+UN - United Nations
+FBI - Federal Bureau of Investigation
+NASA - National Aeronautics and Space Administration
+BRB - Be Right Back
+AKA - Also Known As
+FYI - For Your Information
+ETA - Estimated Time of Arrival
+AFK - Away From Keyboard
+FAQ - Frequently Asked Questions
+DOB - Date of Birth
+DMV - Division of Motor Vehicles
+ADHD - Attention Deficit Hyperactivity Disorder
+IDK - I Don't Know
+OMG - Oh My God
+TTYL - Talk To You Later
+NBA - National Basketball Association
+CDC - Centers for Disease Control and Prevention
+HIV - Human Immunodeficiency Virus
+CSI - Crime Scene Investigation
+OSHA - Occupational Safety and Health Administration
+TBA - To Be Announced
+NASDAQ - National Association of Securities Dealers Automated Quotation
+NAVY SEALS - Navy Sea Air Land Forces
+RNC - Republican National Committee
+DOA - Dead On Arrival
+OT - Over Time
+AARP - American Association of Retired Persons
+F2F - Face To Face
+APA - American Psychological Association
+POS - Point of Service
+MIA - Missing in Action
+PR - Public Relations
+BBL - Be Back Later
+MADD - Mothers Against Drunk Driving
+DOD - Department of Defense
+WTH - What The Heck
+POTUS - President Of The United States
+SPCA - Society for the Prevention of Cruelty to Animals
+POW - Prisoner Of War
+MOTOS - Member Of The Opposite Sex
+AAAS - American Association for the Advancement of Science
+EOD - End Of Day
+DNC - Democratic National Committee
+DBA - Doing Business As
+GTB - GI Bill
+EST - Eastern Standard Time
+NHL - National Hockey League
+ADD - Attention Deficit Disorder
+NYOB - None Of Your Business
+CST - Central Standard Time
+IMO - In My Opinion
+SWOT - Strengths, Weaknesses, Opportunities, Threats
+ROFL - Rolling On the Floor Laughing
+MST - Mountain Standard Time
+AFL - American Football League
+OFC - Of Course
+SWAT - Special Weapons And Tactics
+CC - Copy To
+RADAR - Radio Detection And Ranging
+OTC - Over The Counter
+DAFB - Dover Air Force Base
+AA - Alcoholics Anonymous
+YOLO - You Only Live Once
+BBIAB - Be Back In A Bit
+SUV - Sports Utility Vehicle
+VBD - Very Bad Date
+ESPN - Entertainment and Sports Programming Network
+SCOTUS - Supreme Court Of The United States
+ADP - Automated Data Processing
+NAFTA - North American Free Trade Agreement
+GF - Girlfriend
+DON - Department of the Navy
+MAJ - Major
+SGT - Sergeant
+FLAG - Foreign Language Association Georgia
+PGA - Professional Golfers' Association
+TBD - To Be Determined
+SWF - Single White Female
+CPS - Child Protective Services
+REAP - Reserve Education Assistance Program
+BBW - Big Beautiful Woman
+NFL - National Football League
+PPV - Pay Per View
+EDS - Electronic Data System
+CPL - Corporal
+CIA - Central Intelligence Agency
+PANS - Pretty Awesome New Stuff
+SMH - Shaking My Head
+MD - Medical Doctor
+SONAR - Sound Navigation and Ranging
+DARE - Drug Abuse Resistance Education
+ABS - Anti-lock Braking System
+MBA - Masters of Business Administration
+ID - Identification
+DZ - Drop Zone
+BEG - Big Evil Grin
+ZIP CODE - Zone Improvement Plan Code
+USAF - United States Air Force
+EG - Evil Grin
+CPT - Captain
+AIDS - Acquired Immune Deficiency Syndrome
+PS - Post Script
+AMA - American Medical Association
+SMART - Specific, Measurable, Attainable, Realistic, Time-bound
+FISH - First In Still Here
+HR - Human Resources
+IR - Interracial
+BBS - Be Back Soon
+IRL - In Real Life
+SWM - Single White Male
+MOTSS - Member of the Same Sex
+TED - Tell me, explain to me, describe to me
+ADA - American Dental Association
+ESL - English As a Second Language
+BTW - By The Way
+WWE - World Wrestling Entertainment
+DAEMON - Disk and Execution Monitor
+PHAT - Pretty Hot And Tempting
+PAWS - Progressive Animal Welfare Society
+TS - Transsexual
+
+`;
+
+const container = document.getElementById("list");
+
+const lines = data.trim().split("\n").filter(x=>x);
+
+lines.forEach((line,index)=>{
+
+let parts = line.split("-");
+
+let short = parts[0].trim();
+let full = parts.slice(1).join("-").trim();
+
+let div = document.createElement("div");
+
+div.className="abbr";
+
+div.innerHTML = `
+${index+1}. <span class="short">${short}</span> — ${full}
+`;
+
+container.appendChild(div);
+
+});
+
+</script>
+
+</body>
+</html>

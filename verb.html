@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Verb Worksheet</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f4f7ff;
+    margin:40px;
+}
+
+/* Container */
+.container{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:35px;
+    border-radius:12px;
+    box-shadow:0 0 12px rgba(0,0,0,0.08);
+}
+
+h1{
+    text-align:center;
+}
+
+/* Verb box */
+.verbBox{
+    background:#5a67d8;
+    color:white;
+    padding:15px;
+    border-radius:8px;
+    text-align:center;
+    font-weight:bold;
+    margin-bottom:25px;
+
+    /* 🚫 disable selection */
+    user-select:none;
+}
+
+/* Question */
+.question{
+    background:#eef1ff;
+    padding:12px;
+    margin:10px 0;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+
+    /* 🚫 disable copy */
+    user-select:none;
+}
+
+.question:hover{
+    background:#dde3ff;
+}
+
+/* Blank line */
+.blank{
+    display:inline-block;
+    border-bottom:3px solid black;
+    width:120px;
+    height:12px;
+}
+
+/* Answer */
+.answer{
+    display:none;
+    margin-top:8px;
+    background:#5a67d8;
+    color:white;
+    padding:8px;
+    border-radius:6px;
+    font-weight:normal;
+}
+
+</style>
+</head>
+
+<body oncopy="return false" oncut="return false" onpaste="return false">
+
+<div class="container">
+
+<h1>📝 Verb Exercise</h1>
+
+<div class="verbBox">
+Swim • Play • Drink • Fly • Wear • Ride • Write • Drive • Cut • Read • Ring • Sing • Draw • Sleep • Walk
+</div>
+
+<div id="questions"></div>
+
+</div>
+
+
+<script>
+
+const data = [
+
+{q:"a kite", a:"fly"},
+{q:"a car", a:"drive"},
+{q:"with a knife", a:"cut"},
+{q:"your uniform", a:"wear"},
+{q:"story books", a:"read"},
+{q:"with a pen", a:"write"},
+{q:"a bell", a:"ring"},
+{q:"a horse", a:"ride"},
+{q:"a picture", a:"draw"},
+{q:"games", a:"play"},
+{q:"songs", a:"sing"},
+{q:"at night", a:"sleep"},
+{q:"in the swimming pool", a:"swim"},
+{q:"along the road", a:"walk"},
+{q:"water", a:"drink"}
+
+];
+
+const container = document.getElementById("questions");
+
+data.forEach((item,index)=>{
+
+let div = document.createElement("div");
+div.className="question";
+
+div.innerHTML = `
+${index+1}. You <span class="blank"></span> ${item.q}.
+<div class="answer">Answer: <b>${item.a}</b></div>
+`;
+
+div.onclick = function(){
+
+let ans = this.querySelector(".answer");
+
+ans.style.display =
+ans.style.display === "block" ? "none" : "block";
+
+};
+
+container.appendChild(div);
+
+});
+
+</script>
+
+</body>
+</html>

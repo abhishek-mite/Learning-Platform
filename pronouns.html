@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pronouns</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f2f6ff;
+    margin:40px;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    max-width:950px;
+    margin:auto;
+    box-shadow:0 0 12px rgba(0,0,0,0.08);
+
+    /* ⭐ makes page clean when many sentences */
+    max-height:700px;
+    overflow-y:auto;
+}
+
+h1{
+    text-align:center;
+}
+
+/* sentence box */
+.question{
+    padding:14px;
+    margin-top:10px;
+    background:#eef1ff;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.25s;
+    font-size:17px;
+}
+
+.question:hover{
+    background:#dfe5ff;
+}
+
+/* highlight when open */
+.question.active{
+    background:#5a67d8;
+    color:white;
+    font-weight:bold;
+}
+
+.repeatList{
+    display:none;
+    margin-left:25px;
+    margin-top:8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🧠 Pronoun Sentences</h1>
+
+<div id="sentenceContainer"></div>
+
+</div>
+
+
+<script>
+
+const sentences = [
+
+"He is going to the store.",
+"She is my best friend.",
+"They are coming over tonight.",
+"It is a beautiful day.",
+"I am happy to help.",
+"You are my favorite person.",
+"We are going to the movies.",
+"He loves reading books.",
+"She is a great singer.",
+"They are very kind.",
+"It is mine, not yours.",
+"I am going to the gym.",
+"You are amazing.",
+"We are a team.",
+"He is my brother.",
+"She is very smart.",
+"They are coming late.",
+"It is a great idea.",
+"I love playing football.",
+"You are the best.",
+"We are going home.",
+"He is very tall.",
+"She is my sister.",
+"They are very happy.",
+"It is a nice car.",
+"I am feeling great.",
+"You are my hero.",
+"We are going shopping.",
+"He is a good cook.",
+"She is very creative.",
+"They are my friends.",
+"It is a lovely day.",
+"I am going to bed.",
+"You are very kind.",
+"We are going to Delhi.",
+"He is a great athlete.",
+"She is very talented.",
+"They are coming tomorrow.",
+"It is a beautiful house.",
+"I am feeling tired.",
+"You are my partner.",
+"We are going to the park.",
+"He is a good listener.",
+"She is very friendly.",
+"They are very supportive.",
+"It is a great opportunity.",
+"I am going to the library.",
+"You are very intelligent.",
+"We are going to the beach.",
+"He is a great teacher.",
+"She is very confident.",
+"They are coming soon.",
+"It is a wonderful feeling.",
+"I am feeling excited.",
+"You are my inspiration.",
+"We are going to the mall.",
+"He is a great musician.",
+"She is very hardworking.",
+"They are very cooperative.",
+"It is a great experience.",
+"I am going to the doctor.",
+"You are very special.",
+"We are going to the cinema.",
+"He is a great leader.",
+"She is very caring.",
+"They are very helpful.",
+"It is a beautiful painting.",
+"I am feeling happy.",
+"You are my best friend.",
+"We are going to the game.",
+"He is a great actor.",
+"She is very talented.",
+"They are very supportive.",
+"It is a great book.",
+"I am going to the store.",
+"You are very kind.",
+"We are going to the party.",
+"He is a great writer.",
+"She is very intelligent.",
+"They are very friendly.",
+"It is a lovely gift.",
+"I am feeling great.",
+"You are amazing.",
+"We are going home.",
+"He is a great singer.",
+"She is very creative.",
+"They are very happy.",
+"It is a beautiful day.",
+"I am going to the gym.",
+"You are my hero.",
+"We are a team.",
+"He is my brother.",
+"She is very smart.",
+"They are coming late.",
+"It is a great idea.",
+"I love playing football.",
+"You are the best.",
+"We are going to Delhi.",
+"He is very tall.",
+"She is my sister."
+];
+
+const container = document.getElementById("sentenceContainer");
+
+
+/* AUTO CREATE SENTENCES WITH NUMBERING */
+
+sentences.forEach((sentence,index)=>{
+
+let div = document.createElement("div");
+
+div.className = "question";
+
+div.innerHTML = `<b>${index+1}.</b> ${sentence}<ol class="repeatList"></ol>`;
+
+div.onclick = function(){
+
+let list = div.querySelector(".repeatList");
+
+/* toggle highlight */
+div.classList.toggle("active");
+
+if(list.style.display === "block"){
+list.style.display = "none";
+return;
+}
+
+list.innerHTML="";
+
+for(let i=0;i<3;i++){
+list.innerHTML += `<li>${sentence}</li>`;
+}
+
+list.style.display="block";
+
+};
+
+container.appendChild(div);
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Common Noun Sentences</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f2f6ff;
+    margin:40px;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    max-width:950px;
+    margin:auto;
+    box-shadow:0 0 12px rgba(0,0,0,0.08);
+
+    /* ⭐ Makes page look professional */
+    max-height:700px;
+    overflow-y:auto;
+}
+
+h1{
+    text-align:center;
+}
+
+/* sentence box */
+.sentence{
+    padding:12px;
+    margin-top:10px;
+    background:#eef1ff;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.25s;
+    font-size:17px;
+    line-height:1.6;
+}
+
+/* highlight effect */
+.sentence.active{
+    background:#5a67d8;
+    color:white;
+    font-weight:bold;
+}
+
+.sentence:hover{
+    background:#dfe5ff;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📘 Common Noun Sentences</h1>
+
+<div id="sentenceContainer"></div>
+
+</div>
+
+
+<script>
+
+const sentences = [
+
+"The dog is barking loudly.",
+"The cat is sleeping.",
+"I love reading books.",
+"The city is very crowded.",
+"She is eating an apple.",
+"The teacher is writing on the board.",
+"The students are studying hard.",
+"The hospital is nearby.",
+"The hotel is very expensive.",
+"The beach is beautiful.",
+"The mountain is very high.",
+"The river is flowing gently.",
+"The tree is blooming.",
+"The car is red.",
+"The bike is mine.",
+"The phone is ringing.",
+"The door is open.",
+"The window is closed.",
+"The chair is broken.",
+"The table is old.",
+"The house is big.",
+"The school is closed.",
+"The office is air-conditioned.",
+"The shop is open late.",
+"The market is crowded.",
+"The park is green.",
+"The garden is beautiful.",
+"The flower is blooming.",
+"The bird is singing.",
+"The sun is shining.",
+"The moon is full.",
+"The star is twinkling.",
+"The cloud is white.",
+"The rain is falling.",
+"The snow is melting.",
+"The food is delicious.",
+"The water is cold.",
+"The ice is melting.",
+"The fire is burning.",
+"The smoke is rising.",
+"The wind is blowing.",
+"The storm is coming.",
+"The earthquake is strong.",
+"The tsunami is approaching.",
+"The hurricane is devastating.",
+"The flood is rising.",
+"The drought is severe.",
+"The heat is unbearable.",
+"The cold is biting.",
+"The noise is loud.",
+"The music is soothing.",
+"The movie is exciting.",
+"The game is fun.",
+"The sport is popular.",
+"The team is winning.",
+"The player is skilled.",
+"The coach is experienced.",
+"The stadium is crowded.",
+"The ball is bouncing.",
+"The court is busy.",
+"The field is green.",
+"The track is fast.",
+"The pool is clean.",
+"The gym is equipped.",
+"The equipment is modern.",
+"The machine is broken.",
+"The tool is useful.",
+"The device is handy.",
+"The gadget is trendy.",
+"The app is popular.",
+"The software is updated.",
+"The hardware is robust.",
+"The network is strong.",
+"The connection is slow.",
+"The internet is fast.",
+"The website is informative.",
+"The blog is interesting.",
+"The article is well-written.",
+"The book is best-selling.",
+"The author is famous.",
+"The publisher is reputable.",
+"The magazine is monthly.",
+"The newspaper is daily.",
+"The journalist is investigative.",
+"The news is breaking.",
+"The story is developing.",
+"The event is upcoming.",
+"The meeting is scheduled.",
+"The conference is international.",
+"The seminar is informative.",
+"The workshop is hands-on.",
+"The class is interactive.",
+"The lesson is engaging.",
+"The exercise is challenging.",
+"The test is difficult.",
+"The exam is approaching.",
+"The result is awaited.",
+"The grade is important.",
+"The degree is prestigious.",
+"The certificate is valued."
+
+];
+
+const container = document.getElementById("sentenceContainer");
+
+sentences.forEach((sentence,index)=>{
+
+let div = document.createElement("div");
+
+div.className = "sentence";
+
+/* ⭐ NUMBERING */
+div.innerHTML = "<b>" + (index + 1) + ".</b> " + sentence;
+
+div.onclick = function(){
+div.classList.toggle("active");
+};
+
+container.appendChild(div);
+
+});
+
+</script>
+
+</body>
+</html>

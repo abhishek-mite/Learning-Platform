@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Singular and Plural Words</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f2f6ff;
+    margin:40px;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    max-width:1000px;
+    margin:auto;
+    box-shadow:0 0 12px rgba(0,0,0,0.08);
+}
+
+h1{
+    text-align:center;
+}
+
+/* numbered list */
+ol{
+    margin-top:20px;
+}
+
+/* item style */
+.word{
+    background:#eef1ff;
+    padding:10px;
+    margin:6px 0;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.word:hover{
+    background:#dfe5ff;
+}
+
+/* highlight */
+.word.active{
+    background:#5a67d8;
+    color:white;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Singular ➜ Plural Words</h1>
+
+<ol id="list"></ol>
+
+</div>
+
+
+<script>
+
+/* ⭐ PASTE YOUR FULL DATA BETWEEN BACKTICKS */
+
+const data = `
+apple - apples
+
+bag - bags
+
+ball - balls
+
+book - books
+
+car - cars
+
+cat - cats
+
+desk - desks
+
+dog - dogs
+
+egg - eggs
+
+elephant - elephants
+
+Fish - Fish
+
+Fox - Foxes
+
+girl - girls
+
+goat - goats
+
+hat - hats
+
+horse - horses
+
+ink - inks
+
+Insect - Insects
+
+Jar - Jars
+
+Juice - Juices
+
+Key - Keys
+
+Kitten - Kittens
+
+lemon - lemons
+
+lion - lions
+
+monkey - monkeys
+
+mouse - mice
+
+nest - nests
+
+nut - nuts
+
+orange - oranges
+
+owl - owls
+
+Pen - Pens
+
+Puppy - puppies
+
+queen - queens
+
+rabbit - rabbits
+
+rose - roses
+
+shoe - shoes
+
+spoon - spoons
+
+table - tables
+
+tiger - tigers
+
+umbrella - umbrellas
+
+van - vans
+
+Vase - Vases
+
+whale - whales
+
+wolf - wolfs (Note: standard plural is wolves)
+
+xylophone - xylophones
+
+yarn - yarns
+
+yogurt - yogurts
+
+Zebra - Zebras
+
+auto - autos
+
+Cantaloupe - Cantaloupes
+
+canvas - canvases
+
+Cereal - Cereals
+
+Certificate - Certificates
+
+chair - chairs
+
+chalk - chalks
+
+change - changes
+
+cheese - cheeses
+
+cheetah - cheetahs
+
+cherry - cherries
+
+chick - chicks
+
+chicken - chickens
+
+chile - chiles
+
+chimney - chimneys
+
+chocolate - chocolates
+
+choose - chooses
+
+christmas - christmases
+
+chrysalis - chrysalides
+
+citrus - citruses
+
+clary - claries
+
+clipper - clippers
+
+clock - clocks
+
+cloth - cloths
+
+cloud - clouds
+
+clutch - clutches
+
+coach - coaches
+
+cactus - cocci
+
+code - codes
+
+coffee - coffees
+
+coincidence - coincidences
+
+collateral - collaterals
+
+colloquium - colloquiums
+
+color - colors
+
+colossus - colossi
+
+comma - commas
+
+committee - committees
+
+company - companies
+
+compass - compasses
+
+competence - competences
+
+complex - complexes
+
+compliance - compliances
+
+computer - computers
+
+comrade - comrades
+
+concerto - concerts
+
+concrete - concretes
+
+confetti - confettis
+
+congress - congresses
+
+conscience - consciences
+
+conscious - conscious
+
+consensus - consensuses
+
+consortium - consortia
+
+content - contents
+
+context - contexts
+
+continuum - continua
+
+conundrum - conundra
+
+coral - corals
+
+corn - corns
+
+cornea - corneas
+
+corps - corps
+
+corpse - corpses
+
+corpus - corpora
+
+correct - corrects
+
+cortex - cortices
+
+cost - costs
+
+counsel - counsels
+
+couple - couples
+
+course - courses
+
+courtesy - courtesies
+
+coverage - coverages
+
+cow - cows
+
+cox - coxes
+
+coyote - coyotes
+
+crab - crabs
+
+cranium - craniums
+
+crayon - crayons
+
+criticism - criticisms
+
+cross - crosses
+
+crutch - crutches
+
+crux - cruxes
+
+cry - cries
+
+cuckoo - cuckoos
+
+cuff - cuffs
+
+cup - cups
+
+cupful - cupfuls
+
+cyclops - cyclopes
+
+dad - dads
+
+daddy - daddies
+
+daily - dailies
+
+dairy - dairies
+
+dais - daises
+
+daisy - daisies
+
+data - data
+
+database - databases
+
+date - dates
+
+day - days
+
+dear - dears
+
+decoy - decoys
+
+decubitus - decubiti
+
+degree - degrees
+
+deli - delis
+
+delivery - deliveries
+
+demo - demos
+
+denarius - denarii
+
+dentist - dentists
+
+design - designs
+
+desk - desks
+
+dessert - desserts
+
+destiny - destinies
+
+device - devices
+
+diagnosis - diagnoses
+
+diary - diaries
+
+dice - dice
+
+die - dies
+
+different - different
+
+dilemma - dilemmas
+
+dinosaur - dinosaurs
+
+diploma - diplomas
+
+disco - discos
+
+discovery - discoveries
+
+discuss - discusses
+
+dispatch - dispatches
+
+ditch - ditches
+
+doctor - doctors
+
+dog - dogs
+
+doldrums - doldrums
+
+dolly - dollies
+
+dolphin - dolphins
+
+donkey - donkeys
+
+door - doors
+
+dove - doves
+
+dress - dresses
+
+duck - ducks
+
+duty - duties
+
+dye - dyes
+
+each - eaches
+
+ear - ears
+
+eclipse - eclipses
+
+education - educations
+
+effort - efforts
+
+ego - egos
+
+elementary - elementaries
+
+elephant - elephants
+
+elk - elks
+
+ellipsis - ellipses
+
+else - else
+
+email - emails
+
+embargo - embargoes
+
+embassy - embassies
+
+embolism - embolisms
+
+embolus - emboli
+
+embryo - embryos
+
+emoji - emojis
+
+employee - employees
+
+energy - energies
+
+entree - entrees
+
+entry - entries
+
+envelope - envelopes
+
+equilibrium - equilibriums
+
+equinox - equinoxes
+
+equipment - equipment
+
+era - eras
+
+eraser - erasers
+
+essay - essays
+
+etiquette - etiquettes
+
+euro - euros
+
+every - every
+
+evidence - evidences
+
+example - examples
+
+executive - executives
+
+executrix - executrices
+
+exodus - exoduses
+
+experience - experiences
+
+experiment - experiments
+
+expert - experts
+
+expertise - expertises
+
+explanation - explanations
+
+eye - eyes
+
+eyeglasses - eyeglasses
+
+eyelash - eyelashes
+
+fabric - fabrics
+
+face - faces
+
+factory - factories
+
+faculty - faculties
+
+fairy - fairies
+
+fan - fans
+
+fantasy - fantasies
+
+father - fathers
+
+fawn - fawns
+
+feedback - feedbacks
+
+female - females
+
+ferry - ferries
+
+fiance - fiances
+
+fiction - fictions
+
+ficus - ficuses
+
+finch - finches
+
+fire - fires
+
+first - firsts
+
+flag - flags
+
+flare - flares
+
+flour - flours
+
+flower - flowers
+
+flu - flus
+
+fly - flies
+
+flyer - flyers
+
+focus - foci
+
+food - foods
+
+foot - feet
+
+foreman - foremen
+
+forest - forests
+
+fork - forks
+
+formation - formations
+
+formula - formulas
+
+forum - forums
+
+fossa - fossae
+
+fowl - fowls
+
+fox - foxes
+
+franchise - franchises
+
+french - french
+
+fresco - frescos
+
+freshman - freshmen
+
+friday - fridays
+
+fridge - fridges
+
+friend - friends
+
+fruit - fruits
+
+fun - funs
+
+furnace - furnaces
+
+furniture - furnitures (Note: usually uncountable as furniture)
+
+galaxy - galaxies
+
+gallery - galleries
+
+gallows - gallowses
+
+garage - garages
+
+garden - gardens
+
+garlic - garlics
+
+gas - gases
+
+gazelle - gazelles
+
+gemi - geminis
+
+genius - geniuses
+
+gentleman - gentlemen
+
+genus - genera
+
+german - germans
+
+ghost - ghosts
+
+giraffe - giraffes
+
+gladiolus - gladioli
+
+glass - glasses
+
+go - goes
+
+goat - goats
+
+god - gods
+
+goddess - goddesses
+
+gold - golds
+
+goldfish - goldfish
+
+good - goods
+
+government - governments
+
+graffito - graffiti
+
+graffito - graffitos
+
+grapefruit - grapefruits
+
+grass - grasses
+
+greenfly - greenflies
+
+grief - griefs
+
+grocery - groceries
+
+group - groups
+
+grouse - grouse
+
+guaranty - guaranties
+
+guest - guests
+
+gymnasium - gymnasiums
+
+gypsy - gypsies
+`;
+
+
+
+/* AUTO REMOVE DUPLICATES ⭐ */
+
+const words = [...new Set(
+data
+.trim()
+.split("\n")
+.map(w => w.trim())
+.filter(w => w !== "")
+)];
+
+const list = document.getElementById("list");
+
+words.forEach(word=>{
+
+let li = document.createElement("li");
+
+let div = document.createElement("div");
+div.className="word";
+div.innerText = word;
+
+div.onclick = function(){
+div.classList.toggle("active");
+};
+
+li.appendChild(div);
+list.appendChild(li);
+
+});
+
+</script>
+
+</body>
+</html>

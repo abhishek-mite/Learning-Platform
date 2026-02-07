@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Days of the Week</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f2f6ff;
+    margin:40px;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    max-width:900px;
+    margin:auto;
+    box-shadow:0 0 12px rgba(0,0,0,0.08);
+}
+
+h1{
+    text-align:center;
+}
+
+/* question box */
+.question{
+    padding:12px;
+    margin-top:10px;
+    background:#eef1ff;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.question:hover{
+    background:#dfe5ff;
+}
+
+/* hidden list */
+.repeatList{
+    display:none;
+    margin-left:25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Days of the Week</h1>
+
+<h3>1. Fill in the blanks with correct days of the week</h3>
+
+<div class="question" onclick="toggle(this)">
+If today is Monday, then yesterday was __________.
+<ol class="repeatList"></ol>
+</div>
+
+<div class="question" onclick="toggle(this)">
+If yesterday was Tuesday, then today is __________.
+<ol class="repeatList"></ol>
+</div>
+
+<div class="question" onclick="toggle(this)">
+If today is Friday, then tomorrow will be __________.
+<ol class="repeatList"></ol>
+</div>
+
+<div class="question" onclick="toggle(this)">
+If today is Wednesday, then yesterday was __________.
+<ol class="repeatList"></ol>
+</div>
+
+<div class="question" onclick="toggle(this)">
+If today is Wednesday, then tomorrow will be __________.
+<ol class="repeatList"></ol>
+</div>
+
+<div class="question" onclick="toggle(this)">
+If yesterday was Thursday, then today is __________.
+<ol class="repeatList"></ol>
+</div>
+
+<div class="question" onclick="toggle(this)">
+If today is Sunday, then tomorrow will be __________.
+<ol class="repeatList"></ol>
+</div>
+
+
+
+<h3>2. Which day comes next</h3>
+
+<div class="question" onclick="toggle(this)">
+Tuesday, Wednesday, Thursday __________
+<ol class="repeatList"></ol>
+</div>
+
+<div class="question" onclick="toggle(this)">
+Monday, Tuesday, Wednesday __________
+<ol class="repeatList"></ol>
+</div>
+
+<div class="question" onclick="toggle(this)">
+Friday, Saturday, Sunday __________
+<ol class="repeatList"></ol>
+</div>
+
+<div class="question" onclick="toggle(this)">
+Saturday, Sunday, Monday __________
+<ol class="repeatList"></ol>
+</div>
+
+<div class="question" onclick="toggle(this)">
+Wednesday, Thursday, Friday __________
+<ol class="repeatList"></ol>
+</div>
+
+<div class="question" onclick="toggle(this)">
+Thursday, Friday, Saturday __________
+<ol class="repeatList"></ol>
+</div>
+
+
+
+<h3>3. Yesterday — Today — Tomorrow</h3>
+
+<div class="question" onclick="toggle(this)">
+Monday | Tuesday | __________
+<ol class="repeatList"></ol>
+</div>
+
+<div class="question" onclick="toggle(this)">
+Saturday | __________ | Monday
+<ol class="repeatList"></ol>
+</div>
+
+<div class="question" onclick="toggle(this)">
+__________ | Friday | __________
+<ol class="repeatList"></ol>
+</div>
+
+<div class="question" onclick="toggle(this)">
+__________ | __________ | Thursday
+<ol class="repeatList"></ol>
+</div>
+
+<div class="question" onclick="toggle(this)">
+Wednesday | __________ | __________
+<ol class="repeatList"></ol>
+</div>
+
+<div class="question" onclick="toggle(this)">
+Sunday, Monday, Tuesday __________
+<ol class="repeatList"></ol>
+</div>
+
+</div>
+
+
+<script>
+
+function toggle(element){
+
+let list = element.querySelector(".repeatList");
+
+/* If already visible -> hide */
+if(list.style.display === "block"){
+list.style.display = "none";
+return;
+}
+
+/* Clear old data */
+list.innerHTML = "";
+
+/* Get question text */
+let questionText = element.childNodes[0].textContent.trim();
+
+/* Repeat 3 times */
+for(let i=0;i<3;i++){
+list.innerHTML += `<li>${questionText}</li>`;
+}
+
+list.style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>

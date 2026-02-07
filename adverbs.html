@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Adverb Sentences</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f2f6ff;
+    margin:40px;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    max-width:950px;
+    margin:auto;
+    box-shadow:0 0 12px rgba(0,0,0,0.08);
+}
+
+h1{
+    text-align:center;
+}
+
+/* sentence box */
+.sentence{
+    padding:12px;
+    margin-top:10px;
+    background:#eef1ff;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.sentence:hover{
+    background:#dfe5ff;
+}
+
+/* repeated list */
+.repeatList{
+    display:none;
+    margin-left:25px;
+    margin-top:8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Adverb Sentences</h1>
+
+<div id="sentenceContainer"></div>
+
+</div>
+
+
+<script>
+
+const sentences = [
+
+"She sings sweetly.",
+"He runs quickly.",
+"They work diligently.",
+"The baby cries loudly.",
+"She speaks clearly.",
+"He drives slowly.",
+"The teacher explained carefully.",
+"She answered confidently.",
+"They worked efficiently.",
+"The child played happily.",
+"He writes neatly.",
+"She reads fluently.",
+"They dance energetically.",
+"He solved the problem easily.",
+"She cooks deliciously.",
+"He drives recklessly.",
+"They walk quietly.",
+"She responded politely.",
+"He works tirelessly.",
+"The music plays softly.",
+"She smiled brightly.",
+"He spoke honestly.",
+"They laughed loudly.",
+"She writes creatively.",
+"He thinks critically.",
+"They work collaboratively.",
+"She runs swiftly.",
+"He drives carefully.",
+"The baby sleeps peacefully.",
+"She sings melodiously.",
+"He acts foolishly.",
+"They work diligently.",
+"She speaks eloquently.",
+"He writes descriptively.",
+"They dance beautifully.",
+"She cooks expertly.",
+"He drives aggressively.",
+"They play happily.",
+"She reads accurately.",
+"He thinks logically.",
+"They work efficiently.",
+"She sings powerfully.",
+"He writes persuasively.",
+"They communicate effectively.",
+"She acts responsibly.",
+"He drives defensively.",
+"They work creatively.",
+"She thinks innovatively.",
+"He solves problems analytically.",
+"They work harmoniously.",
+"She speaks warmly.",
+"He writes humorously.",
+"They dance energetically.",
+"She acts confidently.",
+"He thinks strategically.",
+"They work diligently.",
+"She communicates clearly.",
+"He writes engagingly.",
+"They play cooperatively.",
+"She thinks critically.",
+"He acts courageously.",
+"They work efficiently.",
+"She speaks convincingly.",
+"He writes informatively.",
+"They dance beautifully.",
+"She acts professionally.",
+"He thinks creatively.",
+"They work collaboratively.",
+"She communicates persuasively.",
+"He writes descriptively.",
+"They play enthusiastically.",
+"She thinks logically.",
+"He acts wisely.",
+"They work diligently.",
+"She speaks sincerely.",
+"He writes entertainingly.",
+"They dance skillfully.",
+"She acts kindly.",
+"He thinks analytically.",
+"They work effectively.",
+"She communicates warmly.",
+"He writes humorously.",
+"They play happily.",
+"She thinks innovatively.",
+"He acts responsibly.",
+"They work efficiently.",
+"She speaks eloquently.",
+"He writes persuasively.",
+"They dance beautifully.",
+"She acts confidently.",
+"He thinks strategically.",
+"They work collaboratively.",
+"She communicates clearly.",
+"He writes informatively.",
+"They play cooperatively.",
+"She thinks critically.",
+"He acts courageously.",
+"They work diligently.",
+"She speaks convincingly.",
+"He writes engagingly."
+
+];
+
+const container = document.getElementById("sentenceContainer");
+
+/* AUTO CREATE */
+
+sentences.forEach((sentence,index)=>{
+
+let div = document.createElement("div");
+div.className = "sentence";
+
+div.innerHTML = `
+<b>${index+1}.</b> ${sentence}
+<ol class="repeatList"></ol>
+`;
+
+div.onclick = function(){
+
+let list = div.querySelector(".repeatList");
+
+/* toggle */
+if(list.style.display === "block"){
+list.style.display = "none";
+return;
+}
+
+list.innerHTML = "";
+
+/* repeat 3 times */
+for(let i=0;i<3;i++){
+list.innerHTML += `<li>${sentence}</li>`;
+}
+
+list.style.display = "block";
+
+};
+
+container.appendChild(div);
+
+});
+
+</script>
+
+</body>
+</html>

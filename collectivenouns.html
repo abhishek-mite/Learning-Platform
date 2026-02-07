@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Collective Noun Sentences</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f2f6ff;
+    margin:40px;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    max-width:950px;
+    margin:auto;
+    box-shadow:0 0 12px rgba(0,0,0,0.08);
+}
+
+h1{
+    text-align:center;
+}
+
+/* sentence style */
+.sentence{
+    padding:12px;
+    margin-top:10px;
+    background:#eef1ff;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.25s;
+    font-size:17px;
+    line-height:1.6;
+}
+
+/* highlight */
+.sentence.active{
+    background:#5a67d8;
+    color:white;
+    font-weight:bold;
+}
+
+.sentence:hover{
+    background:#dfe5ff;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📚 Collective Noun Sentences</h1>
+
+<div id="sentenceContainer"></div>
+
+</div>
+
+
+<script>
+
+const sentences = [
+
+"The team is playing well.",
+"The family is going on vacation.",
+"The committee is meeting today.",
+"The group is singing together.",
+"The crowd is cheering loudly.",
+"The audience is enjoying the show.",
+"The orchestra is performing tonight.",
+"The choir is singing beautifully.",
+"The staff is working hard.",
+"The class is learning fast.",
+"The herd of elephants is migrating.",
+"The flock of birds is flying south.",
+"The school of fish is swimming.",
+"The pack of wolves is hunting.",
+"The pride of lions is resting.",
+"The crew is working on the ship.",
+"The band is playing music.",
+"The troupe is performing a play.",
+"The company is hiring new staff.",
+"The army is marching forward.",
+"The police are investigating.",
+"The jury is deliberating.",
+"The senate is voting.",
+"The council is meeting.",
+"The board is reviewing the proposal.",
+"The squad is ready for the match.",
+"The platoon is on patrol.",
+"The gang is causing trouble.",
+"The mob is getting restless.",
+"The tribe is having a ceremony.",
+"The nation is celebrating.",
+"The community is coming together.",
+"The association is hosting an event.",
+"The club is organizing a party.",
+"The society is working for a cause.",
+"The union is negotiating.",
+"The guild is meeting.",
+"The league is playing.",
+"The team is strategizing.",
+"The crew is fixing the issue.",
+"The group is brainstorming.",
+"The committee is reviewing.",
+"The board is discussing.",
+"The panel is judging.",
+"The audience is applauding.",
+"The crowd is dispersing.",
+"The team is celebrating.",
+"The family is gathering.",
+"The class is graduating.",
+"The company is expanding.",
+"The staff is training.",
+"The management is reviewing.",
+"The department is growing.",
+"The crew is preparing.",
+"The group is rehearsing.",
+"The band is tuning up.",
+"The orchestra is warming up.",
+"The choir is practicing.",
+"The team is practicing.",
+"The players are strategizing.",
+"The coach is advising.",
+"The captain is leading.",
+"The squad is ready.",
+"The army is advancing.",
+"The police are patrolling.",
+"The officers are investigating.",
+"The detectives are solving.",
+"The task force is working.",
+"The committee is probing.",
+"The inquiry is ongoing.",
+"The investigation is thorough.",
+"The team is analyzing.",
+"The experts are advising.",
+"The advisors are guiding.",
+"The consultants are helping.",
+"The agency is assisting.",
+"The organization is supporting.",
+"The charity is fundraising.",
+"The foundation is helping.",
+"The trust is managing.",
+"The society is promoting.",
+"The association is advocating.",
+"The league is promoting.",
+"The union is protecting.",
+"The guild is supporting.",
+"The club is sponsoring.",
+"The community is participating.",
+"The nation is developing.",
+"The people are uniting.",
+"The public is informed.",
+"The crowd is dispersing.",
+"The audience is exiting.",
+"The spectators are leaving.",
+"The fans are cheering.",
+"The supporters are celebrating.",
+"The opposition is protesting.",
+"The government is responding.",
+"The authorities are acting.",
+"The officials are investigating.",
+"The committee is reviewing."
+
+];
+
+const container = document.getElementById("sentenceContainer");
+
+sentences.forEach((sentence,index)=>{
+
+let div = document.createElement("div");
+
+div.className = "sentence";
+
+/* NUMBERING */
+div.innerHTML = "<b>" + (index + 1) + ".</b> " + sentence;
+
+div.onclick = function(){
+div.classList.toggle("active");
+};
+
+container.appendChild(div);
+
+});
+
+</script>
+
+</body>
+</html>

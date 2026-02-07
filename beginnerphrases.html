@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Beginner Phrases</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f2f6ff;
+    margin:40px;
+}
+
+/* container */
+.container{
+    max-width:1000px;
+    margin:auto;
+    background:white;
+    padding:35px;
+    border-radius:12px;
+    box-shadow:0 0 12px rgba(0,0,0,0.08);
+}
+
+h1{
+    text-align:center;
+}
+
+/* subtopic box */
+.topic{
+    margin-top:35px;
+}
+
+.topic h2{
+    background:#5a67d8;
+    color:white;
+    padding:10px;
+    border-radius:8px;
+}
+
+/* phrase style */
+.phrase{
+    padding:10px;
+    margin:8px 0;
+    background:#eef1ff;
+    border-radius:6px;
+    transition:.2s;
+}
+
+.phrase:hover{
+    background:#dfe5ff;
+    transform:scale(1.02);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🗣 Beginner Phrases</h1>
+
+<div id="content"></div>
+
+</div>
+
+
+
+<script>
+
+/* ⭐ DATA STRUCTURE — SUPER EASY TO EDIT */
+
+const topics = [
+
+{
+title:"👋 Hello & Goodbye",
+phrases:[
+"Hello",
+"Hi",
+"Hey (Informal)",
+"Hi there",
+"Howdy (Informal)",
+"Bye",
+"Bye-Bye",
+"See ya later (Informal)",
+"Take care",
+"Have a good one"
+]
+},
+
+{
+title:"✅ Saying Yes and No (Informal)",
+phrases:[
+"Yeah",
+"Yup",
+"Mm-hmm!",
+"Uh-huh!",
+"Sure!",
+"Nope",
+"Nah",
+"Mm-mm",
+"Uh-uh",
+"No way!"
+]
+},
+
+{
+title:"😊 Asking How Someone Is",
+phrases:[
+"How are you?",
+"How's it going?",
+"How ya doin'?",
+"How are things?",
+"How's life?",
+"How have you been?",
+"How's your family?",
+"What's up?",
+"What's new?",
+"What have you been up to lately?"
+]
+},
+
+{
+title:"😄 Saying How You Are",
+phrases:[
+"I'm fine, thanks. How about you?",
+"Pretty good",
+"Not bad",
+"Great!",
+"Couldn't be better!",
+"Can't complain",
+"I've been busy",
+"Same as always",
+"Not so great",
+"Could be better"
+]
+},
+
+{
+title:"🙏 Ways to Say Thank You",
+phrases:[
+"Thanks",
+"Thanks a lot",
+"Thank you so much",
+"Thanks a million!",
+"Thanks for your help",
+"I really appreciate it",
+"I'm really grateful",
+"That's so kind of you",
+"I can't thank you enough",
+"I owe you one"
+]
+}
+
+];
+
+
+const container = document.getElementById("content");
+
+
+/* AUTO CREATE TOPICS + NUMBERING */
+
+topics.forEach(topic=>{
+
+let section = document.createElement("div");
+section.className="topic";
+
+let heading = document.createElement("h2");
+heading.innerText = topic.title;
+
+section.appendChild(heading);
+
+
+/* phrases numbered automatically */
+
+topic.phrases.forEach((phrase,index)=>{
+
+let div = document.createElement("div");
+div.className="phrase";
+
+div.innerHTML = `<b>${index+1}.</b> ${phrase}`;
+
+section.appendChild(div);
+
+});
+
+container.appendChild(section);
+
+});
+
+</script>
+
+</body>
+</html>

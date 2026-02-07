@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Write in Words</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f2f6ff;
+    margin:40px;
+}
+
+.container{
+    max-width:950px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.08);
+}
+
+h1{
+    text-align:center;
+}
+
+/* question box */
+.qbox{
+    background:#eef1ff;
+    padding:12px;
+    margin:8px 0;
+    border-radius:6px;
+    font-size:17px;
+}
+
+.line{
+    letter-spacing:3px;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>*️⃣ Write the Numbers in Words</h1>
+
+<div id="questions"></div>
+
+</div>
+
+
+<script>
+
+/* AUTO CREATE 201–300 */
+
+const container = document.getElementById("questions");
+
+for(let i=201;i<=300;i++){
+
+let div=document.createElement("div");
+
+div.className="qbox";
+
+/* underline */
+div.innerHTML = `${i} = <span class="line">__________________________</span>`;
+
+container.appendChild(div);
+
+}
+
+</script>
+
+</body>
+</html>

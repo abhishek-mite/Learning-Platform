@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Months of the Year</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f2f6ff;
+    margin:40px;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    max-width:900px;
+    margin:auto;
+    box-shadow:0 0 12px rgba(0,0,0,0.08);
+}
+
+h1{
+    text-align:center;
+}
+
+.question{
+    padding:12px;
+    margin-top:10px;
+    background:#eef1ff;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.question:hover{
+    background:#dfe5ff;
+}
+
+.repeatList{
+    display:none;
+    margin-left:25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🗓️ Months of the Year</h1>
+
+
+<h3>1. Read each clue, write the answer</h3>
+
+<div class="question" onclick="toggle(this)">First month of the year __________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">Last month of the year __________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">Month after June __________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">Month before September __________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">Month between May and July __________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">Second month of the year __________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">Tenth month of the year __________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">Third month of the year __________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">Month between March and May __________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">Fifth month of the year __________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">Month before October __________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">Month before December __________<ol class="repeatList"></ol></div>
+
+
+
+<h3>2. Write Previous month</h3>
+
+<div class="question" onclick="toggle(this)">__________ February, March, April<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">__________ June, July, August<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">__________ March, April, May<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">__________ August, September, October<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">__________ April, May, June<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">__________ July, August, September<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">__________ November, December<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">__________ October, November, December<ol class="repeatList"></ol></div>
+
+
+
+<h3>3. Before — This month — After</h3>
+
+<div class="question" onclick="toggle(this)">__________ | February | __________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">__________ | October | __________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">__________ | January | __________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">__________ | November | __________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">__________ | August | __________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">__________ | April | __________<ol class="repeatList"></ol></div>
+
+
+
+<!-- WORD SCRAMBLE -->
+<h3>4. Word Scramble Worksheet</h3>
+
+<div class="question" onclick="toggle(this)">UANJARY ____________________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">YRAURBEF ____________________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">RAMCH ____________________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">RIALP ____________________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">YAM ____________________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">UJNE ____________________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">YLJU ____________________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">AUSTGU ____________________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">TEMSEPBER ____________________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">OBERCTO ____________________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">VEMNOVBER ____________________<ol class="repeatList"></ol></div>
+<div class="question" onclick="toggle(this)">BERCEMDE ____________________<ol class="repeatList"></ol></div>
+
+
+</div>
+
+
+<script>
+
+function toggle(element){
+
+let list = element.querySelector(".repeatList");
+
+if(list.style.display === "block"){
+list.style.display = "none";
+return;
+}
+
+list.innerHTML = "";
+
+let questionText = element.childNodes[0].textContent.trim();
+
+for(let i=0;i<3;i++){
+list.innerHTML += `<li>${questionText}</li>`;
+}
+
+list.style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>

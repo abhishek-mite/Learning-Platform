@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>📘 English Learning Portal</title>
+
+<style>
+
+body{
+    font-family: 'Segoe UI', sans-serif;
+    margin:0;
+    background: linear-gradient(135deg,#eef2ff,#f9fbff);
+}
+
+
+/* HEADER */
+.header{
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    color:white;
+    padding:35px;
+    text-align:center;
+    font-size:36px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+/* container */
+.container{
+    padding:60px 20px;
+}
+
+
+/* TITLE */
+.sectionTitle{
+    text-align:center;
+    font-size:28px;
+    margin-bottom:25px;
+    color:#333;
+    font-weight:600;
+}
+
+
+/* SEARCH BAR ⭐ */
+.searchBox{
+    display:block;
+    margin:0 auto 40px auto;
+    width:350px;
+    max-width:90%;
+    padding:14px;
+    border-radius:30px;
+    border:none;
+    outline:none;
+    font-size:16px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.1);
+}
+
+
+/* GRID */
+.topics{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px,1fr));
+    gap:30px;
+    max-width:1200px;
+    margin:auto;
+}
+
+
+/* CARD */
+.topic-card{
+    background:white;
+    padding:40px 20px;
+    border-radius:20px;
+    text-align:center;
+    font-size:19px;
+    font-weight:bold;
+    color:#333;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    transition:0.35s;
+    position:relative;
+    overflow:hidden;
+}
+
+
+/* ICON CIRCLE */
+.icon{
+    font-size:28px;
+    background:#eef2ff;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:auto;
+    margin-bottom:12px;
+}
+
+
+/* HOVER */
+.topic-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 18px 40px rgba(0,0,0,0.15);
+}
+
+
+/* remove underline */
+a{
+    text-decoration:none;
+}
+
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    padding:20px;
+    margin-top:60px;
+    background:#667eea;
+    color:white;
+    font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+📘 English Learning Portal
+</div>
+
+<div class="container">
+
+<div class="sectionTitle">
+Start Learning English 🚀
+</div>
+
+<!-- SEARCH -->
+<input 
+type="text" 
+class="searchBox" 
+placeholder="🔍 Search topics..."
+onkeyup="searchTopics(this.value)"
+>
+
+
+<div class="topics" id="topicList">
+
+<a href="days.html">
+<div class="topic-card">
+<div class="icon">📅</div>
+Days of the Week
+</div>
+</a>
+
+<a href="months.html">
+<div class="topic-card">
+<div class="icon">🗓️</div>
+Months of the Year
+</div>
+</a>
+
+<a href="pronouns.html">
+<div class="topic-card">
+<div class="icon">🧠</div>
+Pronouns
+</div>
+</a>
+
+<a href="ingwords.html">
+<div class="topic-card">
+<div class="icon">✏️</div>
+ING Words
+</div>
+</a>
+
+<a href="commonnouns.html">
+<div class="topic-card">
+<div class="icon">📚</div>
+Common Nouns
+</div>
+</a>
+
+<a href="collectivenouns.html">
+<div class="topic-card">
+<div class="icon">👨‍👩‍👧</div>
+Collective Nouns
+</div>
+</a>
+
+<a href="propernouns.html">
+<div class="topic-card">
+<div class="icon">🌍</div>
+Proper Nouns
+</div>
+</a>
+
+<a href="compoundwords.html">
+<div class="topic-card">
+<div class="icon">✨</div>
+Compound Words
+</div>
+</a>
+
+<a href="usingit.html">
+<div class="topic-card">
+<div class="icon">💬</div>
+Using "It"
+</div>
+</a>
+
+<a href="adverbs.html">
+<div class="topic-card">
+<div class="icon">🚀</div>
+Adverbs
+</div>
+</a>
+
+<a href="singularplural.html">
+<div class="topic-card">
+<div class="icon">🔤</div>
+Singular & Plural
+</div>
+</a>
+
+<a href="gkquiz.html">
+<div class="topic-card">
+<div class="icon">🧠</div>
+GK Quiz
+</div>
+</a>
+
+<a href="abbreviations.html">
+<div class="topic-card">
+<div class="icon">🔰</div>
+Abbreviations
+</div>
+</a>
+
+<a href="sentences-ing.html">
+<div class="topic-card">
+<div class="icon">📗</div>
+Sentences using ING
+</div>
+</a>
+
+<a href="sightwords.html">
+<div class="topic-card">
+<div class="icon">📕</div>
+Sight Words
+</div>
+</a>
+
+<a href="animals.html">
+<div class="topic-card">
+<div class="icon">🐾</div>
+Animal Learning
+</div>
+</a>
+
+<a href="simplesentences.html">
+<div class="topic-card">
+<div class="icon">📖</div>
+Simple Sentences
+</div>
+</a>
+
+<a href="beginnerphrases.html">
+<div class="topic-card">
+<div class="icon">🗣</div>
+Beginner Phrases
+</div>
+</a>
+
+<a href="verb.html">
+<div class="topic-card">
+<div class="icon">📝</div>
+Verb Exercise
+</div>
+</a>
+
+<a href="ordinalnumbers.html">
+<div class="topic-card">
+<div class="icon">🔢</div>
+Ordinal Numbers
+</div>
+</a>
+
+<a href="writeinwords.html">
+<div class="topic-card">
+<div class="icon">*️⃣</div>
+Write in words
+</div>
+</a>
+
+</div>
+
+</div>
+
+
+<div class="footer">
+Made for Smart Students 📘 | English Practice Portal
+</div>
+
+
+<script>
+
+/* ⭐ LIVE SEARCH */
+
+function searchTopics(value){
+
+let cards = document.querySelectorAll(".topic-card");
+
+cards.forEach(card=>{
+
+if(card.innerText.toLowerCase().includes(value.toLowerCase())){
+card.parentElement.style.display="block";
+}else{
+card.parentElement.style.display="none";
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

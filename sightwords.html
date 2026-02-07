@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sight Words</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f2f6ff;
+    margin:40px;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    max-width:1100px;
+    margin:auto;
+    box-shadow:0 0 12px rgba(0,0,0,0.08);
+}
+
+h1{
+    text-align:center;
+}
+
+/* GRID — perfect for many words */
+.wordGrid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px,1fr));
+    gap:12px;
+    margin-top:20px;
+}
+
+/* word box */
+.word{
+    padding:12px;
+    background:#eef1ff;
+    border-radius:6px;
+    text-align:center;
+    cursor:pointer;
+    transition:0.2s;
+    font-weight:bold;
+}
+
+/* highlight */
+.word.active{
+    background:#5a67d8;
+    color:white;
+}
+
+.word:hover{
+    background:#dfe5ff;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📕 Sight Words</h1>
+
+<div class="wordGrid" id="wordContainer"></div>
+
+</div>
+
+
+<script>
+
+const words = `all that new black want
+ate too our did what
+but well ran get with
+eat who She into at
+have am there no brown
+must be under out do
+on Came went ride good
+Pretty Four will so like
+Say he are They now
+Please Live read Kind Shall
+Saw once sleep Much Start
+Soon round those own try
+this Thank Very Show above
+was walk wish ten camp
+white any because better country
+Yes could both cut dream
+after give does eight felt
+as her five got gone
+every Just green hurt kept
+giving may off laugh land
+him open right myself mouth
+know some tell pick plate
+of them upon Six question
+over were wash today should
+stop always work bring soft
+them before been done than
+again call buy Fall wall
+ask fast don't grow across
+fly gave Found if cause
+had made its light deer
+his Pull It never enough
+let sit Sing Seven few
+old these their Small grew
+Put use us together knew
+take why which Carry line
+think around would draw most
+an best about Far people
+by cold clean hold remember
+from first drink Keep seem
+has goes full long still
+how many hot only teeth`;
+
+
+/* ⭐ FIXED VERSION — removes blank spaces */
+
+const cleanWords = words
+.trim()                 // removes starting/ending blank space
+.split(/\s+/)          // split properly
+.filter(word => word.length > 0); // remove empties
+
+
+const container = document.getElementById("wordContainer");
+
+
+cleanWords.forEach((word,index)=>{
+
+let div = document.createElement("div");
+
+div.className="word";
+div.innerText = (index+1) + ". " + word;
+
+div.onclick = function(){
+div.classList.toggle("active");
+};
+
+container.appendChild(div);
+
+});
+
+</script>
+
+
+</body>
+</html>

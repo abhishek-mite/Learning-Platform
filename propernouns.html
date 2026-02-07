@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Proper Nouns</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f2f6ff;
+    margin:40px;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    max-width:950px;
+    margin:auto;
+    box-shadow:0 0 12px rgba(0,0,0,0.08);
+
+    /* makes page clean */
+    max-height:700px;
+    overflow-y:auto;
+}
+
+h1{
+    text-align:center;
+}
+
+/* grid layout */
+.wordGrid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px,1fr));
+    gap:14px;
+    margin-top:20px;
+}
+
+/* word box */
+.word{
+    padding:14px;
+    background:#eef1ff;
+    border-radius:8px;
+    text-align:center;
+    cursor:pointer;
+    transition:0.25s;
+    font-size:17px;
+}
+
+/* highlight */
+.word.active{
+    background:#5a67d8;
+    color:white;
+    font-weight:bold;
+}
+
+.word:hover{
+    background:#dfe5ff;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌍 Proper Nouns</h1>
+
+<div class="wordGrid" id="wordContainer"></div>
+
+</div>
+
+
+<script>
+
+const words = [
+
+"John","London","Google","Amazon","NASA","India",
+"China","Facebook","Twitter","Instagram","YouTube",
+"Microsoft","Apple","Tesla","Einstein","Shakespeare",
+"Delhi","Mumbai","New York","Paris","Tokyo","Beijing",
+"Sydney","Rio","Dubai","Singapore","Malaysia","Thailand",
+"Vietnam","Italy","France","Germany","Spain","Russia",
+"USA","UK","Australia","Canada","Brazil","Argentina",
+"Chile","Mexico","South Africa","Nigeria","Egypt",
+"Saudi Arabia","Israel","Turkey","Iran","Pakistan",
+"Bangladesh","Sri Lanka","Nepal","Bhutan","Afghanistan",
+"Iraq","UAE","Qatar","Kuwait","Bahrain","Oman","Yemen",
+"Jordan","Lebanon","Syria","Palestine","Cyprus","Greece",
+"Croatia","Hungary","Poland","Romania","Bulgaria",
+"Serbia","Bosnia","Albania","Macedonia","Slovenia",
+"Slovakia","Czech Republic","Denmark","Norway",
+"Sweden","Finland","Iceland","Ireland","Scotland",
+"Wales","Netherlands","Belgium","Switzerland","Austria",
+"Portugal","Morocco","Algeria","Tunisia","Libya",
+"Sudan","Ethiopia","Kenya"
+
+];
+
+const container = document.getElementById("wordContainer");
+
+words.forEach((word,index)=>{
+
+let div = document.createElement("div");
+
+div.className = "word";
+
+/* ⭐ NUMBERING */
+div.innerHTML = "<b>" + (index+1) + ".</b> " + word;
+
+div.onclick = function(){
+div.classList.toggle("active");
+};
+
+container.appendChild(div);
+
+});
+
+</script>
+
+</body>
+</html>

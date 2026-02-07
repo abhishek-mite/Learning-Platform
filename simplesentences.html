@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>📘 Simple Sentences</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f2f6ff;
+    margin:40px;
+}
+
+/* container */
+.container{
+    max-width:1100px;
+    margin:auto;
+    background:white;
+    padding:35px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.08);
+}
+
+h1{
+    text-align:center;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px,1fr));
+    gap:14px;
+    margin-top:25px;
+}
+
+/* sentence card */
+.card{
+    background:#eef1ff;
+    padding:12px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+/* hover */
+.card:hover{
+    background:#dfe5ff;
+}
+
+/* highlight when clicked */
+.card.active{
+    background:#5a67d8;
+    color:white;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📖 Simple Sentences</h1>
+
+<div class="grid" id="sentenceBox"></div>
+
+</div>
+
+
+<script>
+
+/* ⭐⭐⭐ BEST METHOD
+NO commas needed
+NO syntax errors
+Supports 1000+ sentences easily
+*/
+
+const data = `
+
+I want to go home
+My dog is black and white
+They are going to the store with me today
+It's raining outside right now
+I like chocolate ice cream better than vanilla ice cream
+The sun is shining bright this morning
+I like ice cream
+I have a dog named Princess
+We live in New York City
+He is wearing a white shirt and black pants today
+They went to the park yesterday after dinner
+My son loves to play baseball with his friends
+The cat is sleeping on the couch
+The dog is jumping in the pool
+I like cookies and milk for a snack
+Mommy loves me very much
+I work at a bank
+I went to the store
+My name is John Smith
+The sun is hot today
+We have a big house
+We drove all night
+You are late again
+The dog barked for a long time
+The dog ran around the yard
+The cat meowed loudly when I petted it
+My brother likes to eat peanut butter sandwiches
+I like to go to the mall
+My grandmother loves to bake cakes
+Grandpa enjoys fixing things around the house
+They don't have any money to pay the bill
+I am eating an apple
+The dog chased the cat up the tree
+We went camping last weekend
+You must learn how to drive before you get your license
+We need more time for our homework
+The man is running
+The man runs
+I like apples a lot
+You should not smoke in public places
+My friends are coming over today at 5 PM
+We had a good time at the party
+Did you hear about the new restaurant?
+It sounds like it will be awesome
+He eats meat
+She is a doctor
+The chair is made of wood
+We are in the library right now
+We are going to the store tomorrow
+My brother's name is Mark
+I am taking an English class
+My sister loves chocolate cake
+I love chocolate
+She goes to school every day
+He is a good student
+We like to read books in our spare time
+The teacher teaches us math every day
+My dog likes to eat chicken
+My brother is tall and handsome
+It's time for bed now
+The cat is sleeping on the pillow
+My sister likes to play the piano
+My mother cooks delicious meals every day
+Grandma has a new puppy named Charlie
+John will be home soon
+I like tea
+My favorite color is blue
+She got a new car
+The test was easy today
+I love pizza
+I need help with my homework
+We went to Paris last year
+Let's get ready for bed
+I am writing a book
+The dog is eating my homework
+I want a cookie
+The cat purred
+The chicken clucked
+We laughed at the silly animal sounds
+You are the best mom ever
+Thank you for being my friend
+We did it
+I am proud of you
+Let's have fun
+You make me happy
+You are so helpful
+I have a great idea
+Please help me now
+Your kitten is such a sweetie
+This is an amazing meal
+Come here quick
+My cousin lives in Mexico
+Students learn in school
+Birds live in forests
+Emily's mother is a doctor
+I do not drink white wine
+I met Mary at school yesterday
+I bought a new computer last week
+We opened a new YouTube channel
+I didn't leave the house today
+I passed the math exam
+Yesterday the mechanic fixed my car
+My brother was not at home
+Everything is ready for the birthday party
+He studies every night
+Everybody loves Mary
+She is my best friend
+I learned English by myself
+There were three apples on the table
+You are very kind
+He is such a kind person
+Brazil is not a country in Europe
+They speak English in the USA
+I love you
+We borrowed her car
+She is a mechanical engineer
+He loves to play basketball
+I don't want to marry her
+Your car is more expensive than ours
+I can run faster than him
+The cat is drinking milk
+They are the smartest kids here
+I lost my wallet last week
+I will help you
+They live near here
+Someone knows where he is
+That house is very large
+My name is Daniel
+Her name is Susan
+We went fishing after school
+I would like to help you
+He is my best friend
+You will not come with me
+I really need someone
+My favourite book is Diary of a Wimpy Kid
+I am a man
+You are a woman
+We were ready to go out for dinner
+I am an English teacher
+My name is Mary Smith
+My desk is in the classroom next door
+The trees outside my window are green and full of leaves
+There are many different kinds of birds singing in the trees
+I woke up early this morning
+I went to bed late last night
+The cat sat on the mat
+The duck swam in the pond
+The horse ate hay at the barn
+My favorite movie is Titanic
+My birthday is on May 15th
+I'm sorry
+You look great today
+You deserve better than this
+The sheep grazed on grass in the field
+The cow chewed her cud in the corral
+A duck laid an egg
+We read a picture book about animals
+I'm going to grow up and have a farm
+Hooray for making silly noses together
+What a cute squirrel club!
+What an idea!
+Hurray we won the match
+What a wonderful gift
+What a bad man he is!
+I am so angry right now!
+What a rude girl she is
+How much my flowers grew in the sunlight
+What a colour bird it is
+Emily's car was so amazing
+How fast did you speak
+Wait that bridge is rotten
+Stay there don't come here
+What a cute child
+Let the stone fall on me
+I'm so mad at her
+Oh, what does this kid eat and drink there?
+Wow he doesn't know much
+I saw my favourite movie
+What a good dog
+Here he comes
+Come here Ella quick
+Caution the soil may slip
+What a shame
+Oh my God would you stop by here
+Hello Jack! Will you dance with me?
+Albert Einstein was German
+I visited coffee in Paris
+Jack and Daniel are close cousins
+These cupcakes are so beautiful and delicious
+We waited for you for 15 minutes
+They went to the cinema yesterday and they ate
+I went to elementary school in Texas
+I went on vacation to Spain this summer
+I went swimming in the sea yesterday
+They were very tired last week
+We played games in the park for hours yesterday
+Samuel didn't come to the picnic yesterday
+I visited yesterday with my cousin
+I worked for 3 hours yesterday
+The flat was sold 2 months ago
+We were supposed to meet her at 2 o'clock
+They are doing this for themselves
+This gift was especially for you dear president
+You should treat her with more respect
+We go to the gym club together
+Mary and Alex invited them to the party
+I want to be a computer engineer too
+I would rather walk with a friend in the dark than alone in the light
+You should definitely clean this room yourself
+This is mine
+You know I love you so much
+She is the best football player in the team
+It bites everyone
+High voltage do not touch
+How beautiful this city is!
+But don't forget what I said
+You are such a liar
+This was a threat to us
+I told my father that I would wanted to go to London
+There are for you
+She cook for you
+You mustn't come earlier tomorrow
+Everyone loves her
+Samuel doesn't play soccer
+I hate you
+My father wouldn't let us buy a new computer
+We don't have a house
+I have got a sister
+Today we will come
+No one attended the parent meeting
+I don't take the trash out
+I bought a new house
+Mary hasn't cooked some cookies
+I play volleyball
+You are lazy students
+My father will not come with us today
+My father didn't go to work in the morning
+They sleep in the afternoon
+She is not my best friend
+Come Emily let us go for a coffee
+I lost my watch yesterday
+No one will come after me
+You didn't teach your cat tricks
+I will get myself a coffee
+He does not go to gym everyday
+Alex isn't telling the truth
+You are not an engineer
+
+
+`;
+
+
+/* AUTO CREATE CARDS */
+
+const sentences = data.trim().split("\n");
+
+const box = document.getElementById("sentenceBox");
+
+sentences.forEach(sentence=>{
+
+let div = document.createElement("div");
+div.className="card";
+div.innerText = sentence;
+
+div.onclick = function(){
+div.classList.toggle("active");
+};
+
+box.appendChild(div);
+
+});
+
+</script>
+
+</body>
+</html>
